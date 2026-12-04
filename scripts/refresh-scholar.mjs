@@ -1,8 +1,8 @@
 import { appendFile, readFile, rename, writeFile } from 'node:fs/promises';
-import { spawnSync } from 'node:child_process';
 import { resolve } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { weeklyRefreshDue } from '../lib/scholar-snapshot.mjs';
+import { snapshotFromSerpApi } from './scholar-serpapi.mjs';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
 const dataPath = resolve(root, 'data/scholar.json');
@@ -39,11 +39,8 @@ async function main() {
     current,
     scheduled: process.env.GITHUB_EVENT_NAME === 'schedule',
     run: async () => {
-      const child = spawnSync('powershell', ['-NoProfile', '-ExecutionPolicy', 'Bypass', '-File', 'scripts/sync-scholar-local.ps1'], {
-        cwd: root, stdio: 'inherit', timeout: 60000, windowsHide: true,
-      });
-      if (child.error || child.status !== 0) throw new Error('The public Scholar response could not be fetched or validated.');
-      return JSON.parse(await readFile(dataPath, 'utf8'));
+      const publications = JSON.parse(await readFile(resolve(root, 'data/publications.generated.json'), 'utf8'));
+      return snapshotFromSerpApi(current, publications, { apiKey: process.env.SERPAPI_KEY });
     },
   });
   if (result.skipped) {
@@ -54,7 +51,7 @@ async function main() {
   await writeFile(temporaryPath, `${JSON.stringify(result.snapshot, null, 2)}\n`);
   await rename(temporaryPath, dataPath);
   if (!result.success) {
-    console.log('::warning::Scholar verification failed; the verification date and metrics are unchanged.');
+    console.log('::warning::Scholar verification failed; the verification date and metrics are unchanged. Check the source summary and SERPAPI_KEY configuration.');
     process.exitCode = 1;
   }
 }

@@ -9,6 +9,8 @@ export function updateHealth(scholar, github, now = new Date()) {
   const scholarTime = snapshotTime(scholar?.profile?.synced);
   if (!Number.isFinite(scholarTime) || now.getTime() - scholarTime > maxAge) {
     problems.push('Scholar verification is over 14 days old. The site retains dated values; source access needs attention.');
+  } else if (scholar?.refresh?.outcome === 'unavailable') {
+    problems.push('The latest Scholar verification failed. Check the provider summary and SERPAPI_KEY Actions secret; the last verified data remains on the site.');
   }
   const githubTime = Date.parse(github?.lastSuccessAt);
   if (!Number.isFinite(githubTime) || now.getTime() - githubTime > maxAge || github?.refresh?.outcome !== 'success') {

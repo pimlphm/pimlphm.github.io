@@ -20,7 +20,7 @@
     "test:github-sync": "node --test scripts/sync-github-projects.test.mjs",
     "check:updates": "node scripts/check-update-health.mjs",
     "check:scholar": "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/sync-scholar-local.ps1 -Check",
-    "test:scholar-sync": "node --test scripts/sync-scholar.test.mjs scripts/scholar-refresh.test.mjs",
+    "test:scholar-sync": "node --test scripts/sync-scholar.test.mjs scripts/scholar-refresh.test.mjs scripts/scholar-serpapi.test.mjs",
     "test:site": "node --test scripts/site.test.mjs",
     "test:content": "node --test scripts/compile-content.test.mjs",
     "content:build": "node scripts/compile-content.mjs && node scripts/export-scholar.mjs",

@@ -44,9 +44,11 @@ jobs:
       - name: Refresh approved Google Scholar data
         id: scholar-sync
         if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
-        # Google occasionally blocks shared GitHub runner addresses.  Do not let
-        # that temporary upstream block prevent the scheduled Pages redeploy.
+        # Keep deploying the last verified data if the provider is unavailable.
+        # The final health gate still fails visibly after deployment.
         continue-on-error: true
+        env:
+          SERPAPI_KEY: ${{ secrets.SERPAPI_KEY }}
         run: npm run refresh:scholar
       - name: Test publication uploads
         run: npm run test:content
