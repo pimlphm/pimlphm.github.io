@@ -1,5 +1,25 @@
 [
   {
+    "id": "3d-make-small-model",
+    "category": "Research software",
+    "tag": "Local models · CAD",
+    "title": "3D Make",
+    "description": "Local 9B-model tools for sketch-to-CAD and structured 3D scenes, with geometry validation and STEP, GLB and STL export. Conceptual geometry requires manual review.",
+    "access": "public",
+    "status": "Public research software",
+    "repo": "https://github.com/pimlphm/3d-make-small-model"
+  },
+  {
+    "id": "intentrag",
+    "category": "Knowledge & teaching",
+    "tag": "Evidence retrieval · Aviation maintenance",
+    "title": "IntentRAG",
+    "description": "Evidence retrieval, multi-granularity memory and measured input-KV reuse for aviation-maintenance questions. Includes code and aggregate evaluation results; restricted source manuals are not distributed.",
+    "access": "public",
+    "status": "Public research preview · no published-paper claim",
+    "repo": "https://github.com/pimlphm/IntentRAG"
+  },
+  {
     "id": "guangdong-agricultural-resilience",
     "category": "Agriculture & resilience",
     "tag": "Climate adaptation · WebGIS",

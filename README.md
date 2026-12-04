@@ -19,7 +19,23 @@ npm run build:github
 
 The homepage is published in English at `/`. Run `npm run test:site` to validate the English entry, metadata, project archive and publication catalogue.
 
-## Weekly Scholar refresh
+## Automatic data updates
+
+### GitHub project updates
+
+The same Pages workflow fetches the owner's **public** GitHub repository list on every push, weekly run and recovery run. It updates `data/github-projects.json`, orders the reviewed code catalogue by `pushed_at` (code activity, not stars or description edits), and shows up to three repositories pushed in the last 90 days. The last successful verification date is displayed independently from Scholar's date. Failed or malformed responses preserve the last good snapshot and record an unavailable check.
+
+Project descriptions and publication/demo links remain reviewed content in `data/code-projects.json`. Add a new public repository there to include it on the next build; unknown or private repositories are not imported automatically. This protects the owner's excluded material and unpublished plans. No access tokens or private repository metadata are sent to the browser. The existing explicitly listed private project is not crawled.
+
+After scheduled/manual deployments, `npm run check:updates` fails if Scholar is older than 14 days or GitHub verification failed/is stale. Deployment can succeed while this final health check is red; inspect the individual source summaries. Successful periodic metadata audit commits provide actual repository activity; no empty keep-alive commits or local scheduled tasks are used. GitHub's scheduler and upstream availability remain external dependencies.
+
+```bash
+npm run refresh:github
+npm run test:github-sync
+npm run check:updates
+```
+
+### Scholar source
 
 The repository's GitHub Pages workflow is scheduled every Monday at 10:17 Asia/Shanghai time (GitHub may delay scheduled jobs). It attempts to refresh the approved Google Scholar snapshot, validates all metrics and known record IDs, records the result in `data/scholar.json`, then rebuilds and deploys the site. Recovery runs on Tuesday and Wednesday at 14:47 request Scholar when this week's verification is missing or the latest attempt failed, even if an earlier attempt succeeded that week. This mechanism runs on GitHub and does not depend on a local computer.
 

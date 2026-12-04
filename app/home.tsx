@@ -6,6 +6,7 @@ import { useMemo, useState } from 'react';
 import publicationData from '../data/publications.generated.json';
 import projectData from '../data/projects.generated.json';
 import codeData from '../data/code-projects.json';
+import githubData from '../data/github-projects.json';
 import Pyrenees from './pyrenees';
 import { useScholar } from './use-scholar';
 
@@ -58,8 +59,17 @@ type CodeProject = {
 
 const publications = publicationData as Publication[];
 const researchProjects = projectData as ResearchProject[];
-const codeRepositories = codeData as CodeProject[];
+const githubByRepo = new Map(githubData.repositories.map(repo => [repo.url.toLowerCase(), repo]));
+const codeRepositories = [...codeData as CodeProject[]].sort((a, b) =>
+  (githubByRepo.get(b.repo.toLowerCase())?.pushedAt ?? '').localeCompare(githubByRepo.get(a.repo.toLowerCase())?.pushedAt ?? '')
+);
 const codeCategories = ['All', ...new Set(codeRepositories.map((project) => project.category))];
+const recentGithubProjects = codeRepositories.filter(project => {
+  const repo = githubByRepo.get(project.repo.toLowerCase());
+  return project.access === 'public' && repo && !repo.archived &&
+    Date.parse(repo.pushedAt) >= Date.parse(githubData.lastSuccessAt) - 90 * 86400000;
+}).slice(0, 3);
+const formatDate = (value: string) => new Date(value).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' });
 
 const career = [
   { year: '2024—2026', role: 'Research Associate', place: 'UTTOP / Université de Toulouse · France' },
@@ -171,7 +181,7 @@ export default function Home() {
           <span>i10-index <strong>{scholar.profile.i10Index}</strong></span>
           <span className="verified">Verified {scholar.profile.synced}</span>
         </div>
-        {scholar.refresh?.outcome === 'unavailable' && <p className="sync-note">The latest Scholar check was unavailable; these are the last verified counts.</p>}
+        {scholar.refresh?.outcome === 'unavailable' && <p className="sync-note">Scholar check unavailable on {formatDate(scholar.refresh.attemptedAt)}; the last verified counts are shown.</p>}
         <div className="publication-tools">
           <div className="filter-group" role="group" aria-label="Filter publications">
             {(['All', 'Journal', 'Conference', 'Thesis'] as const).map((option) => (
@@ -225,6 +235,22 @@ export default function Home() {
 
       <section className="archive-section" id="projects" aria-labelledby="projects-title">
         <h2 id="projects-title">Research projects</h2>
+        {recentGithubProjects.length > 0 && (
+          <div className="recent-github">
+            <h3>Recently updated on GitHub</h3>
+            <ul className="recent-repo-list">
+              {recentGithubProjects.map(project => (
+                <li key={project.id}>
+                  <a href={project.repo} target="_blank" rel="noreferrer">{project.title}</a>
+                  <time dateTime={githubByRepo.get(project.repo.toLowerCase())!.pushedAt}>
+                    Updated {formatDate(githubByRepo.get(project.repo.toLowerCase())!.pushedAt)}
+                  </time>
+                  <p>{project.description}</p>
+                </li>
+              ))}
+            </ul>
+          </div>
+        )}
         <p>Liquid neural networks and interpretable operators, maintenance-effect assessment, satellite knowledge distillation, and earlier engineering work.</p>
         <details className="archive-disclosure">
           <summary>Browse {researchProjects.length} projects by year</summary>
@@ -256,6 +282,11 @@ export default function Home() {
       <section className="code-section" id="code" aria-labelledby="code-title">
         <h2 id="code-title">Code</h2>
         <p>Paper-specific code is linked above. Additional repositories and demonstrations are listed below.</p>
+        <p className="repository-sync-note">
+          GitHub metadata verified {formatDate(githubData.lastSuccessAt)} · checked weekly.{' '}
+          {githubData.refresh.outcome !== 'success' && 'The latest check was unavailable; saved metadata is shown. '}
+          <a href="https://github.com/pimlphm/pimlphm.github.io/actions/workflows/pages.yml" target="_blank" rel="noreferrer">Update status</a>
+        </p>
         <details className="archive-disclosure">
           <summary>Selected source code · {codeRepositories.length} repositories</summary>
           <div className="code-filters filter-group" role="group" aria-label="Filter source code by research area">
@@ -268,6 +299,7 @@ export default function Home() {
                 <h3><ExternalLink href={project.repo}>{project.title}</ExternalLink>{project.access === 'private' && <span className="private-label">Private</span>}</h3>
                 <p>{project.description}</p>
                 <p className="muted">{project.status}</p>
+                {githubByRepo.has(project.repo.toLowerCase()) && <p className="repo-date">Last code update: <time dateTime={githubByRepo.get(project.repo.toLowerCase())!.pushedAt}>{formatDate(githubByRepo.get(project.repo.toLowerCase())!.pushedAt)}</time></p>}
                 <div className="inline-links">
                   {project.demo && <ExternalLink href={project.demo}>Interactive demo</ExternalLink>}
                   {project.paper && <ExternalLink href={project.paper}>Paper</ExternalLink>}

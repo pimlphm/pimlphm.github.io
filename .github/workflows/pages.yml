@@ -37,6 +37,10 @@ jobs:
         run: npm ci
       - name: Build publication and project catalogues
         run: npm run content:build
+      - name: Refresh reviewed public GitHub projects
+        id: github-sync
+        continue-on-error: true
+        run: npm run refresh:github
       - name: Refresh approved Google Scholar data
         id: scholar-sync
         if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
@@ -48,6 +52,8 @@ jobs:
         run: npm run test:content
       - name: Test Scholar parser
         run: npm run test:scholar-sync
+      - name: Test GitHub refresh and stale-data detection
+        run: npm run test:github-sync
       - name: Test English site
         run: npm run test:site
       - name: Lint
@@ -64,15 +70,14 @@ jobs:
         id: deployment
         uses: actions/deploy-pages@v4
       - name: Persist automatically refreshed data
-        if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
         shell: bash
         run: |
-          unexpected="$(git status --porcelain --untracked-files=all | awk '{print $2}' | grep -Ev '^(data/scholar\.json|data/publications\.generated\.json|data/projects\.generated\.json)$' || true)"
+          unexpected="$(git status --porcelain --untracked-files=all | awk '{print $2}' | grep -Ev '^(data/scholar\.json|data/github-projects\.json|data/publications\.generated\.json|data/projects\.generated\.json)$' || true)"
           if [ -n "$unexpected" ]; then
             printf 'Unexpected files changed during automatic refresh:\n%s\n' "$unexpected" >&2
             exit 1
           fi
-          git add data/scholar.json data/publications.generated.json data/projects.generated.json
+          git add data/scholar.json data/github-projects.json data/publications.generated.json data/projects.generated.json
           if git diff --cached --quiet; then
             echo 'No data changes to persist; see the Scholar verification summary.'
             exit 0
@@ -84,3 +89,6 @@ jobs:
       - name: Report Scholar refresh status
         if: always() && (github.event_name == 'schedule' || github.event_name == 'workflow_dispatch')
         run: node scripts/refresh-scholar.mjs --report
+      - name: Flag unavailable or stale data after deployment
+        if: always() && (github.event_name == 'schedule' || github.event_name == 'workflow_dispatch')
+        run: npm run check:updates
