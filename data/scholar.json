@@ -10,7 +10,7 @@
     "distinctOutputs": 22
   },
   "refresh": {
-    "attemptedAt": "2026-12-27T08:29:06.413Z",
+    "attemptedAt": "2026-12-27T08:42:10.330Z",
     "outcome": "success"
   },
   "ignoredScholarIds": [
@@ -132,6 +132,6 @@
   },
   "verification": {
     "provider": "google-scholar",
-    "observedAt": "2026-12-27T08:29:06.415Z"
+    "observedAt": "2026-12-27T08:42:10.330Z"
   }
 }
