@@ -158,6 +158,6 @@ export async function fetchSerpApiProfile(profile, { apiKey, fetchImpl = fetch, 
 
 export async function snapshotFromSerpApi(current, publicationCatalog, options = {}) {
   const parsed = await fetchSerpApiProfile(current.profile, options);
-  const next = buildSnapshot(current, parsed, parsed.observedAt, publicationCatalog);
+  const next = buildSnapshot(current, parsed, parsed.observedAt, publicationCatalog, { onUnreviewed: options.onUnreviewed });
   return { ...next, verification: { provider: 'serpapi', sourceUpdatedAt: parsed.observedAt.toISOString() } };
 }

@@ -1,5 +1,28 @@
 [
   {
+    "id": "c10",
+    "kind": "Conference",
+    "year": 2026,
+    "title": "Low-rank federated adaptation for IoT-enabled manufacturing system health monitoring – A TEP case study",
+    "authors": "Duc-An Nguyen, Weikun Deng, Trung Trinh, Khanh T. P. Nguyen, Kamal Medjaher",
+    "venue": "23rd IFAC World Congress, 2026",
+    "topic": {
+      "en": "Federated learning · Manufacturing health monitoring"
+    },
+    "links": [
+      {
+        "label": "HAL record",
+        "href": "https://hal.science/hal-05695868"
+      },
+      {
+        "label": "Full text",
+        "href": "https://hal.science/hal-05695868/document",
+        "download": true
+      }
+    ],
+    "scholarId": "9vf0nzSNQJEC"
+  },
+  {
     "id": "j11",
     "kind": "Journal",
     "year": 2026,
@@ -183,10 +206,33 @@
         "href": "https://doi.org/10.1109/CoDIT62066.2024.10708278"
       },
       {
+        "label": "Full text",
+        "href": "https://hal.science/hal-04816008/document",
+        "download": true
+      },
+      {
         "label": "Code",
         "href": "https://github.com/pimlphm/PIML-benchmark-architecture"
       }
     ]
+  },
+  {
+    "id": "c9",
+    "kind": "Conference",
+    "year": 2024,
+    "title": "From Theory to Practice: Harnessing PIML for Enhanced PHM Capabilities",
+    "authors": "Khanh T. P. Nguyen, Weikun Deng, Kamal Medjaher, Christian Gogu, Jérôme Morio",
+    "venue": "9th European Congress on Computational Methods in Applied Sciences and Engineering (ECCOMAS 2024)",
+    "topic": {
+      "en": "Physics-informed machine learning · PHM"
+    },
+    "links": [
+      {
+        "label": "HAL record",
+        "href": "https://hal.science/hal-05918251"
+      }
+    ],
+    "scholarId": "LjlpjdlvIbIC"
   },
   {
     "id": "j3",
@@ -289,6 +335,24 @@
     ]
   },
   {
+    "id": "c8",
+    "kind": "Conference",
+    "year": 2023,
+    "title": "Physics informed machine learning for fault diagnostics and prognostics in the context of sparse and noisy data",
+    "authors": "Weikun Deng, Khanh T. P. Nguyen, Kamal Medjaher, Christian Gogu, Jérôme Morio",
+    "venue": "Congrès annuel de la Société Française d’Automatique, de Génie Industriel et de Productique (SAGIP 2023)",
+    "topic": {
+      "en": "Fault diagnosis · Sparse and noisy data"
+    },
+    "links": [
+      {
+        "label": "HAL record",
+        "href": "https://hal.science/hal-05918260"
+      }
+    ],
+    "scholarId": "WqliGbK-hY8C"
+  },
+  {
     "id": "j1",
     "kind": "Journal",
     "year": 2023,
@@ -303,6 +367,11 @@
       {
         "label": "Publisher",
         "href": "https://doi.org/10.1016/j.apm.2023.07.011"
+      },
+      {
+        "label": "Full text",
+        "href": "https://hal.science/hal-04290849/document",
+        "download": true
       }
     ]
   },
@@ -344,6 +413,11 @@
       {
         "label": "Publisher",
         "href": "https://doi.org/10.1016/j.aei.2023.102128"
+      },
+      {
+        "label": "Full text",
+        "href": "https://hal.science/hal-04309104/document",
+        "download": true
       },
       {
         "label": "Code",

@@ -1,5 +1,6 @@
 param(
-  [switch]$Check
+  [switch]$Check,
+  [switch]$ProfileOnly
 )
 
 $ErrorActionPreference = 'Stop'
@@ -15,6 +16,12 @@ if ($response.StatusCode -ne 200) {
 }
 if (-not [string]$response.Content) {
   throw 'Scholar returned an empty profile response.'
+}
+
+if ($ProfileOnly) {
+  [Console]::OutputEncoding = [System.Text.UTF8Encoding]::new($false)
+  [Console]::Out.Write($response.Content)
+  exit 0
 }
 
 $nodeArguments = @('scripts/sync-scholar.mjs', '--stdin')

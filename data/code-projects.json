@@ -10,6 +10,16 @@
     "repo": "https://github.com/pimlphm/3d-make-small-model"
   },
   {
+    "id": "linguajet",
+    "category": "Knowledge & teaching",
+    "tag": "Local translation · Windows",
+    "title": "LinguaJet",
+    "description": "A Windows reading tool that translates selected text and PDF files locally. Compare the original and translation side by side, listen to a passage or dictate a revision.",
+    "access": "public",
+    "status": "Desktop software",
+    "repo": "https://github.com/pimlphm/LinguaJet"
+  },
+  {
     "id": "intentrag",
     "category": "Knowledge & teaching",
     "tag": "Evidence retrieval · Aviation maintenance",

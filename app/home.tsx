@@ -68,7 +68,7 @@ const recentGithubProjects = codeRepositories.filter(project => {
   const repo = githubByRepo.get(project.repo.toLowerCase());
   return project.access === 'public' && repo && !repo.archived &&
     Date.parse(repo.pushedAt) >= Date.parse(githubData.lastSuccessAt) - 90 * 86400000;
-}).slice(0, 3);
+});
 const formatDate = (value: string) => new Date(value).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' });
 
 const career = [

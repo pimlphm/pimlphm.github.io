@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import test from 'node:test';
 
 import { buildSnapshot, parseScholarProfile } from './sync-scholar.mjs';
+import { refreshScholar, verifyScholar } from './refresh-scholar.mjs';
 
 function publicationRow(id, citations = 0) {
   const citeLink = citations > 0
@@ -98,4 +99,55 @@ test('rejects traffic-check pages before parsing', () => {
     () => parseScholarProfile(blocked, { expectedName: 'Weikun DENG', userId: 'test-user' }),
     /traffic-check page/,
   );
+});
+
+const baseline = {
+  profile: {
+    userId: 'test-user', expectedName: 'Weikun DENG', href: 'https://scholar.google.com/citations?user=test-user',
+    citations: 12, hIndex: 1, i10Index: 1, distinctOutputs: 1, synced: '1 Dec 2026',
+  },
+  works: { paper: { scholarId: 'alpha', citations: 12, href: 'https://scholar.google.com/' } },
+  ignoredScholarIds: ['merged-away'],
+};
+
+test('a public check updates existing citations without importing unreviewed versions or requiring a secret', async () => {
+  const now = new Date('2026-12-27T07:00:00Z');
+  let notices = 0;
+  const result = await refreshScholar({ current: baseline, now, scheduled: true, run: () => verifyScholar(baseline, [], {
+    now, apiKey: '', requestApi: () => assert.fail('a missing secret must skip SerpApi'),
+    readProfile: () => profileHtml(publicationRow('alpha', 15) + publicationRow('extra', 1), 16),
+    onUnreviewed: count => { notices += count; },
+  }) });
+  assert.equal(result.success, true);
+  assert.equal(result.snapshot.profile.citations, 16);
+  assert.equal(result.snapshot.works.paper.citations, 15);
+  assert.equal(result.snapshot.profile.synced, '27 Dec 2026');
+  assert.equal(result.snapshot.verification.provider, 'google-scholar');
+  assert.equal(notices, 1);
+  assert.deepEqual(Object.keys(result.snapshot.works), ['paper']);
+  assert.doesNotMatch(JSON.stringify(result.snapshot), /extra/);
+});
+
+test('an API error falls back once and a successful API check needs no direct request', async () => {
+  let reads = 0;
+  const readProfile = () => { reads++; return profileHtml(publicationRow('alpha', 18), 18); };
+  const options = { apiKey: 'fixture', readProfile, requestApi: async () => { throw Error('quota'); } };
+  const verified = await verifyScholar(baseline, [], options);
+  assert.equal(verified.profile.citations, 18);
+  assert.equal(reads, 1);
+  const viaApi = await verifyScholar(baseline, [], { ...options, requestApi: async () => baseline });
+  assert.equal(viaApi, baseline);
+  assert.equal(reads, 1);
+});
+
+test('a blocked public profile or missing approved record preserves the verified data and date', async () => {
+  for (const html of [profileHtml(publicationRow('other-id'), 20), 'unusual traffic'.repeat(1000)]) {
+    const result = await refreshScholar({ current: baseline, scheduled: false, run: () => verifyScholar(baseline, [], {
+      readProfile: () => html, onUnreviewed: () => {},
+    }) });
+    assert.equal(result.success, false);
+    assert.deepEqual(result.snapshot.profile, baseline.profile);
+    assert.deepEqual(result.snapshot.works, baseline.works);
+    assert.equal(result.snapshot.refresh.outcome, 'unavailable');
+  }
 });

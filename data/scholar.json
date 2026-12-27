@@ -3,19 +3,20 @@
     "userId": "mTYJRFwAAAAJ",
     "expectedName": "Weikun DENG",
     "href": "https://scholar.google.com/citations?user=mTYJRFwAAAAJ&hl=en",
-    "synced": "3 Nov 2026",
-    "citations": 413,
+    "synced": "27 Dec 2026",
+    "citations": 457,
     "hIndex": 9,
     "i10Index": 9,
-    "distinctOutputs": 19
+    "distinctOutputs": 22
   },
   "refresh": {
-    "attemptedAt": "2026-12-22T14:40:33.571Z",
-    "outcome": "unavailable"
+    "attemptedAt": "2026-12-27T08:29:06.413Z",
+    "outcome": "success"
   },
   "ignoredScholarIds": [
-    "9vf0nzSNQJEC",
-    "t6usbXjVLHcC"
+    "t6usbXjVLHcC",
+    "5awf1xo2G04C",
+    "eq2jaN3J8jMC"
   ],
   "works": {
     "j11": {
@@ -30,7 +31,7 @@
     },
     "j7": {
       "scholarId": "Y5dfb0dijaUC",
-      "citations": 12,
+      "citations": 13,
       "href": "https://scholar.google.com/scholar?oi=bibs&hl=en&cites=3094338599254038023"
     },
     "j9": {
@@ -40,32 +41,32 @@
     },
     "j6": {
       "scholarId": "olpn-zPbct0C",
-      "citations": 31,
+      "citations": 34,
       "href": "https://scholar.google.com/scholar?oi=bibs&hl=en&cites=15913141528009756290"
     },
     "j4": {
       "scholarId": "WA5NYHcadZ8C",
-      "citations": 71,
+      "citations": 78,
       "href": "https://scholar.google.com/scholar?oi=bibs&hl=en&cites=12764772955221383901"
     },
     "j5": {
       "scholarId": "J-pR_7NvFogC",
-      "citations": 19,
+      "citations": 20,
       "href": "https://scholar.google.com/scholar?oi=bibs&hl=en&cites=11120740423380869275"
     },
     "j3": {
       "scholarId": "q3oQSFYPqjQC",
-      "citations": 40,
+      "citations": 44,
       "href": "https://scholar.google.com/scholar?oi=bibs&hl=en&cites=1406066903378386080,15404055038816730732"
     },
     "j2": {
       "scholarId": "SdhP9T11ey4C",
-      "citations": 46,
+      "citations": 47,
       "href": "https://scholar.google.com/scholar?oi=bibs&hl=en&cites=13092672637013601172"
     },
     "j1": {
       "scholarId": "tS2w5q8j5-wC",
-      "citations": 146,
+      "citations": 170,
       "href": "https://scholar.google.com/scholar?oi=bibs&hl=en&cites=4072749472620204044"
     },
     "j10": {
@@ -95,23 +96,42 @@
     },
     "c3": {
       "scholarId": "5Ul4iDaHHb8C",
-      "citations": 10,
+      "citations": 11,
       "href": "https://scholar.google.com/scholar?oi=bibs&hl=en&cites=15795472189371486319"
     },
     "c2": {
       "scholarId": "VOx2b1Wkg3QC",
-      "citations": 4,
+      "citations": 5,
       "href": "https://scholar.google.com/scholar?oi=bibs&hl=en&cites=13044722092665110113"
     },
     "c1": {
       "scholarId": "vRqMK49ujn8C",
-      "citations": 21,
+      "citations": 22,
       "href": "https://scholar.google.com/scholar?oi=bibs&hl=en&cites=729756862279123607"
     },
     "thesis": {
       "scholarId": "bnK-pcrLprsC",
       "citations": 2,
       "href": "https://scholar.google.com/scholar?oi=bibs&hl=en&cites=17403117016678058937"
+    },
+    "c10": {
+      "scholarId": "9vf0nzSNQJEC",
+      "citations": 0,
+      "href": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=mTYJRFwAAAAJ&pagesize=100&sortby=pubdate&citation_for_view=mTYJRFwAAAAJ:9vf0nzSNQJEC"
+    },
+    "c9": {
+      "scholarId": "LjlpjdlvIbIC",
+      "citations": 0,
+      "href": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=mTYJRFwAAAAJ&pagesize=100&sortby=pubdate&citation_for_view=mTYJRFwAAAAJ:LjlpjdlvIbIC"
+    },
+    "c8": {
+      "scholarId": "WqliGbK-hY8C",
+      "citations": 0,
+      "href": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=mTYJRFwAAAAJ&pagesize=100&sortby=pubdate&citation_for_view=mTYJRFwAAAAJ:WqliGbK-hY8C"
     }
+  },
+  "verification": {
+    "provider": "google-scholar",
+    "observedAt": "2026-12-27T08:29:06.415Z"
   }
 }

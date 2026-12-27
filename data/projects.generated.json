@@ -32,6 +32,33 @@
     ]
   },
   {
+    "id": "federated-manufacturing-health",
+    "year": 2026,
+    "kind": {
+      "en": "Federated learning"
+    },
+    "title": {
+      "en": "Health monitoring in distributed manufacturing"
+    },
+    "summary": {
+      "en": "On the Tennessee Eastman Process benchmark, edge devices update small model adapters when health indicators disagree. The devices share summaries while keeping raw sensor readings local."
+    },
+    "tags": {
+      "en": "Fed-LoRA · Tennessee Eastman Process · Edge computing"
+    },
+    "publicationIds": [
+      "c10"
+    ],
+    "links": [
+      {
+        "label": {
+          "en": "IFAC paper"
+        },
+        "href": "https://hal.science/hal-05695868/document"
+      }
+    ]
+  },
+  {
     "id": "liquid-kao-maintenance",
     "year": 2026,
     "kind": {
@@ -518,7 +545,8 @@
       "zh": "综述 · PIML · 诊断与预测"
     },
     "publicationIds": [
-      "j1"
+      "j1",
+      "c9"
     ],
     "links": [
       {
@@ -527,6 +555,12 @@
           "zh": "已发表论文"
         },
         "href": "https://doi.org/10.1016/j.apm.2023.07.011"
+      },
+      {
+        "label": {
+          "en": "ECCOMAS 2024"
+        },
+        "href": "https://hal.science/hal-05918251"
       }
     ]
   },
@@ -595,7 +629,8 @@
       "zh": "自监督学习 · 稀疏数据 · 噪声"
     },
     "publicationIds": [
-      "c2"
+      "c2",
+      "c8"
     ],
     "links": [
       {
@@ -604,6 +639,12 @@
           "zh": "会议论文"
         },
         "href": "https://doi.org/10.36001/phme.2022.v7i1.3298"
+      },
+      {
+        "label": {
+          "en": "SAGIP 2023"
+        },
+        "href": "https://hal.science/hal-05918260"
       }
     ]
   },

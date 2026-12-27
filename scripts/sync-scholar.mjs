@@ -173,7 +173,7 @@ function syncLabel(now) {
   return `${day} ${months[month - 1]} ${year}`;
 }
 
-export function buildSnapshot(current, parsed, now = new Date(), publicationCatalog = []) {
+export function buildSnapshot(current, parsed, now = new Date(), publicationCatalog = [], { onUnreviewed } = {}) {
   const approvedEntries = Object.entries(current.works);
   const approvedPublicationIds = new Set(approvedEntries.map(([publicationId]) => publicationId));
   for (const publication of publicationCatalog) {
@@ -193,9 +193,14 @@ export function buildSnapshot(current, parsed, now = new Date(), publicationCata
   const unknownIds = parsed.records
     .map((record) => record.scholarId)
     .filter((scholarId) => !approvedIds.has(scholarId) && !ignoredIds.has(scholarId));
-  if (unknownIds.length > 0) throw new Error(`Unreviewed Scholar records found: ${unknownIds.join(', ')}.`);
+  if (unknownIds.length > 0) {
+    if (!onUnreviewed) throw new Error(`Unreviewed Scholar records found: ${unknownIds.join(', ')}.`);
+    // New versions must not stall updates to existing works or enter the catalogue.
+    onUnreviewed(unknownIds.length);
+  }
 
-  const missingIds = [...approvedIds, ...ignoredIds].filter((scholarId) => !parsedById.has(scholarId));
+  // A duplicate can disappear when the author merges versions on Scholar.
+  const missingIds = [...approvedIds].filter((scholarId) => !parsedById.has(scholarId));
   if (missingIds.length > 0) throw new Error(`Expected Scholar records are missing: ${missingIds.join(', ')}.`);
 
   const works = Object.fromEntries(approvedEntries.map(([publicationId, work]) => {
