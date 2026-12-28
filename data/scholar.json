@@ -3,14 +3,14 @@
     "userId": "mTYJRFwAAAAJ",
     "expectedName": "Weikun DENG",
     "href": "https://scholar.google.com/citations?user=mTYJRFwAAAAJ&hl=en",
-    "synced": "27 Dec 2026",
-    "citations": 457,
+    "synced": "28 Dec 2026",
+    "citations": 458,
     "hIndex": 9,
     "i10Index": 9,
     "distinctOutputs": 22
   },
   "refresh": {
-    "attemptedAt": "2026-12-27T08:42:10.330Z",
+    "attemptedAt": "2026-12-28T09:51:20.499Z",
     "outcome": "success"
   },
   "ignoredScholarIds": [
@@ -46,7 +46,7 @@
     },
     "j4": {
       "scholarId": "WA5NYHcadZ8C",
-      "citations": 78,
+      "citations": 79,
       "href": "https://scholar.google.com/scholar?oi=bibs&hl=en&cites=12764772955221383901"
     },
     "j5": {
@@ -132,6 +132,6 @@
   },
   "verification": {
     "provider": "google-scholar",
-    "observedAt": "2026-12-27T08:42:10.330Z"
+    "observedAt": "2026-12-28T09:51:20.499Z"
   }
 }
